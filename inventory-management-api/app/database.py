@@ -1,0 +1,1 @@
+DATABASE_URL = "mysql+pymysql://root:Patleashish0023%40%40@mysql:3306/inventory_db"

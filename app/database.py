@@ -1,14 +1,14 @@
+
 import os
-
-from dotenv import load_dotenv
 from sqlalchemy import create_engine
-from sqlalchemy.orm import declarative_base, sessionmaker
-
-load_dotenv()
+from sqlalchemy.orm import sessionmaker, declarative_base
 
 DATABASE_URL = os.getenv("DATABASE_URL")
 
-print("Database URL loaded:", DATABASE_URL is not None)
+print("Database URL loaded:", bool(DATABASE_URL))
+
+if not DATABASE_URL:
+    raise ValueError("DATABASE_URL is missing!")
 
 engine = create_engine(
     DATABASE_URL,
@@ -26,7 +26,6 @@ Base = declarative_base()
 
 def get_db():
     db = SessionLocal()
-
     try:
         yield db
     finally:

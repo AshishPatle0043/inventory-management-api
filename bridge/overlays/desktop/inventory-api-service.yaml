@@ -1,0 +1,13 @@
+# check if there is at least one published port
+
+#! inventory-api-service.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Service
+metadata:
+    name: inventory-api-published
+    namespace: pythonfastapi
+spec:
+    type: LoadBalancer
+
+# check if there is at least one published port

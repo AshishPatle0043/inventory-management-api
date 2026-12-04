@@ -1,0 +1,14 @@
+#! kustomization.yaml
+# Generated code, do not edit
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+    - 0-pythonfastapi-namespace.yaml
+    - default-network-policy.yaml
+    - inventory-api-deployment.yaml
+    - inventory-api-expose.yaml
+    - inventory-api-service.yaml
+    - mysql-deployment.yaml
+    - mysql-expose.yaml
+    - mysql-mysql-data-persistentVolumeClaim.yaml
+    - mysql-service.yaml

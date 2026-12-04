@@ -1,0 +1,32 @@
+#! inventory-api-deployment.yaml
+# Generated code, do not edit
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: inventory-api
+    namespace: pythonfastapi
+    labels:
+        com.docker.compose.project: pythonfastapi
+        com.docker.compose.service: inventory-api
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            com.docker.compose.project: pythonfastapi
+            com.docker.compose.service: inventory-api
+    strategy:
+        type: Recreate
+    template:
+        metadata:
+            labels:
+                com.docker.compose.project: pythonfastapi
+                com.docker.compose.service: inventory-api
+                com.docker.compose.network.default: "true"
+        spec:
+            containers:
+                - name: inventory-api
+                  image: pythonfastapi-inventory-api
+                  imagePullPolicy: IfNotPresent
+                  ports:
+                    - name: inventory--8000
+                      containerPort: 8000
