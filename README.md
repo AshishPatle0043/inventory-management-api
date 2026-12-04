@@ -1,6 +1,3 @@
-# inventory-management-api
-
-
 # 📦 Inventory Management API
 
 ## 📖 Project Overview
